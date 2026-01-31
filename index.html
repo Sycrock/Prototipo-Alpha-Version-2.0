@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICFES Prep - Preparación para Pruebas Nacionales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Variables para tema claro (por defecto) */
+      --primary-color: #0d6efd;
+      --primary-dark: #0b5ed7;
+      --secondary-color: #6c757d;
+      --accent-color: #198754;
+      --accent-dark: #157347;
+      --dark-color: #222;
+      --light-color: #f8f9fa;
+      --text-color: #212529;
+      --text-light: #6c757d;
+      --bg-color: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --card-bg: #ffffff;
+      --border-color: #dee2e6;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+      --transition: all 0.3s ease;
+      --header-height: 70px;
+    }
+
+    /* Variables para tema oscuro */
+    .dark-theme {
+      --primary-color: #3d8bfd;
+      --primary-dark: #0d6efd;
+      --secondary-color: #adb5bd;
+      --accent-color: #20c997;
+      --accent-dark: #198754;
+      --dark-color: #f8f9fa;
+      --light-color: #343a40;
+      --text-color: #f8f9fa;
+      --text-light: #adb5bd;
+      --bg-color: #121212;
+      --bg-secondary: #1e1e1e;
+      --card-bg: #1e1e1e;
+      --border-color: #495057;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: var(--transition);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    /* ===== HEADER & NAVEGACIÓN ===== */
+    header {
+      background: var(--primary-color);
+      color: #fff;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+    }
+
+    header .container {
+      width: 90%;
+      max-width: 1500px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    .logo-img {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #ffffff, #e3f2fd);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      width: 300px;
+    }
+
+    .search-box input {
+      flex-grow: 1;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 20px 0 0 20px;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .search-box button {
+      background: var(--dark-color);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 0 20px 20px 0;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .search-box button:hover {
+      background: #444;
+    }
+
+    .theme-toggle, .settings-toggle {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover, .settings-toggle:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: rotate(15deg);
+    }
+
+    .settings-menu {
+      position: absolute;
+      top: 70px;
+      right: 20px;
+      background: var(--card-bg);
+      color: var(--text-color);
+      width: 250px;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 1000;
+    }
+
+    .settings-menu.show {
+      display: block;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .settings-menu h3 {
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 1.1rem;
+    }
+
+    .settings-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .settings-option:last-child {
+      border-bottom: none;
+    }
+
+    .settings-option label {
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary-color);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    /* ===== MENU HAMBURGUESA ===== */
+    .menu-toggle {
+      font-size: 28px;
+      cursor: pointer;
+      color: #fff;
+      user-select: none;
+      transition: transform 0.3s ease;
+      padding: 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 70px;
+      right: 20px;
+      background: var(--primary-color);
+      width: 240px;
+      border-radius: 10px;
+      padding: 0;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.4s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 100;
+    }
+
+    nav ul li {
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    nav ul li:last-child {
+      border-bottom: none;
+    }
+
+    nav ul li a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 20px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+
+    nav ul li a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .badge {
+      background: #dc3545;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      margin-left: auto;
+    }
+
+    /* Clase para mostrar menú */
+    nav ul.show {
+      max-height: 500px;
+    }
+
+    /* Animación icono */
+    .menu-toggle.open {
+      transform: rotate(180deg);
+    }
+
+    /* ===== PROGRESS BAR ===== */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 1001;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+      background: var(--bg-secondary);
+      padding: 15px 20px;
+      font-size: 0.9rem;
+      margin-top: 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .breadcrumb a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .breadcrumb span {
+      color: var(--text-light);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #0d6efd 0%, #198754 100%);
+      padding: 100px 20px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+      background-size: cover;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      position: relative;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      position: relative;
+      animation: fadeIn 1s ease-out;
+      line-height: 1.8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      position: relative;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--primary-color);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      background: #f8f9fa;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+    }
+
+    /* ===== CONTENIDO ===== */
+    .section {
+      padding: 80px 20px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--text-color);
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 60px;
+      height: 4px;
+      background: var(--primary-color);
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      color: var(--text-light);
+      margin-bottom: 50px;
+      font-size: 1.1rem;
+      max-width: 700px;
+      line-height: 1.8;
+    }
+
+    /* ===== SERVICIOS ===== */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      animation: fadeIn 0.5s ease-out;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary-color);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--text-color);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      color: var(--primary-color);
+    }
+
+    .card p {
+      color: var(--text-light);
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+
+    .card-link {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap 0.3s;
+    }
+
+    .card-link:hover {
+      gap: 10px;
+      color: var(--primary-dark);
+    }
+
+    /* ===== TESTIMONIOS ===== */
+    .testimonials {
+      background: var(--bg-secondary);
+    }
+
+    .testimonial-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .testimonial {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      position: relative;
+      border: 1px solid var(--border-color);
+    }
+
+    .testimonial::before {
+      content: "❝";
+      font-size: 3rem;
+      color: var(--primary-color);
+      opacity: 0.3;
+      position: absolute;
+      top: 10px;
+      left: 15px;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 20px;
+      padding-top: 10px;
+      color: var(--text-color);
+      line-height: 1.7;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+
+    .testimonial-author::before {
+      content: "—";
+      color: var(--primary-color);
+    }
+
+    .like-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: var(--transition);
+      color: var(--text-light);
+    }
+
+    .liked {
+      color: #dc3545;
+      animation: heartBeat 0.5s;
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* ===== FAQ ===== */
+    .faq-item {
+      background: var(--card-bg);
+      border-radius: 10px;
+      margin-bottom: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+    }
+
+    .faq-question {
+      padding: 20px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-secondary);
+      transition: var(--transition);
+      color: var(--text-color);
+    }
+
+    .faq-question:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .faq-question::after {
+      content: "➕";
+      font-size: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.active .faq-question::after {
+      content: "➖";
+    }
+
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 20px;
+      max-height: 500px;
+    }
+
+    /* ===== NUEVA SECCIÓN: RECURSOS ===== */
+    .resources {
+      background: var(--bg-secondary);
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .resource-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
+    }
+
+    .resource-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary-color);
+    }
+
+    .resource-icon {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+    }
+
+    .resource-card h4 {
+      margin-bottom: 10px;
+      color: var(--text-color);
+    }
+
+    .resource-card p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      width: 90%;
+      max-width: 500px;
+      border-radius: 15px;
+      padding: 30px;
+      position: relative;
+      animation: modalFadeIn 0.3s ease-out;
+      border: 1px solid var(--border-color);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-light);
+    }
+
+    .modal-close:hover {
+      color: var(--text-color);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      transition: var(--transition);
+      background: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+    }
+
+    /* ===== BOTÓN FLOTANTE ===== */
+    .floating-buttons {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 999;
+    }
+
+    .floating-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: var(--transition);
+    }
+
+    .floating-btn:hover {
+      transform: translateY(-5px);
+      background: var(--primary-dark);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
+
+    .floating-btn.secondary {
+      background: var(--accent-color);
+    }
+
+    .floating-btn.secondary:hover {
+      background: var(--accent-dark);
+    }
+
+    /* ===== NOTIFICACIONES ===== */
+    .notification {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      background: var(--card-bg);
+      color: var(--text-color);
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 350px;
+      z-index: 1000;
+      border-left: 4px solid var(--primary-color);
+      display: none;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .notification.show {
+      display: flex;
+    }
+
+    .notification-icon {
+      color: var(--primary-color);
+      font-size: 1.2rem;
+    }
+
+    .notification-close {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark-color);
+      color: #ccc;
+      padding: 50px 20px 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .footer-section h3 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+
+    .footer-section p {
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      gap: 12px;
+    }
+
+    .copy-email {
+      background: #333;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .copy-email:hover {
+      background: #444;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #444;
+      padding-top: 20px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #aaa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .visit-counter {
+      display: inline-block;
+      background: var(--primary-color);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 10px;
+      margin-left: 5px;
+      font-weight: 600;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .search-box {
+        display: none;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 80px 20px;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .section {
+        padding: 60px 20px;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .services, .testimonial-cards, .resource-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 250px;
+      }
+      
+      .footer-content {
+        text-align: center;
+      }
+      
+      .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .floating-buttons {
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo span {
+        display: none;
+      }
+      
+      .header-controls {
+        gap: 10px;
+      }
+      
+      .section {
+        padding: 50px 15px;
+      }
+      
+      .card {
+        padding: 25px;
+      }
+      
+      .floating-buttons {
+        bottom: 15px;
+        right: 15px;
+      }
+      
+      .floating-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Barra de progreso -->
+  <div class="progress-container">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Notificaciones -->
+  <div class="notification" id="notification">
+    <i class="notification-icon fas fa-bell"></i>
+    <span id="notification-text">¡Bienvenido a ICFES Prep!</span>
+    <button class="notification-close" id="notification-close">&times;</button>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <div class="logo-img">E</div>
+        <span>ICFES Prep</span>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-box">
+          <input type="text" placeholder="Buscar servicios, preguntas..." id="search-input">
+          <button id="search-btn">🔍</button>
+        </div>
+
+        <button class="theme-toggle" id="theme-toggle" title="Cambiar tema">
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <button class="settings-toggle" id="settings-toggle" title="Configuración">
+          <i class="fas fa-cog"></i>
+        </button>
+
+        <nav>
+          <div class="menu-toggle" id="menu-toggle" aria-label="Menú" aria-expanded="false">&#9776;</div>
+          <ul id="menu" aria-label="Navegación principal">
+            <li><a href="#"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="#servicios"><i class="fas fa-tools"></i> Servicios <span class="badge">Nuevo</span></a></li>
+            <li><a href="#recursos"><i class="fas fa-book"></i> Recursos</a></li>
+            <li><a href="#nosotros"><i class="fas fa-users"></i> Nosotros</a></li>
+            <li><a href="#testimonios"><i class="fas fa-comments"></i> Testimonios</a></li>
+            <li><a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú de configuración -->
+  <div class="settings-menu" id="settings-menu">
+    <h3><i class="fas fa-cog"></i> Configuración</h3>
+    
+    <div class="settings-option">
+      <label for="theme-switch"><i class="fas fa-palette"></i> Tema oscuro</label>
+      <label class="switch">
+        <input type="checkbox" id="theme-switch">
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="settings-option">
+      <label for="notifications-switch"><i class="fas fa-bell"></i> Notificaciones</label>
+      <label class="switch">
+        <input type="checkbox" id="notifications-switch" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="settings-option">
+      <label for="animations-switch"><i class="fas fa-play-circle"></i> Animaciones</label>
+      <label class="switch">
+        <input type="checkbox" id="animations-switch" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="settings-option">
+      <label for="font-size"><i class="fas fa-text-height"></i> Tamaño de texto</label>
+      <select id="font-size">
+        <option value="small">Pequeño</option>
+        <option value="medium" selected>Mediano</option>
+        <option value="large">Grande</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb container">
+    <a href="#"><i class="fas fa-home"></i> Inicio</a> > <span>Servicios</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="main-content">
+    <div class="container">
+      <h1>Ayuda y gestión de pruebas nacionales - ICFES</h1>
+      <p>Ayudamos a que más personas se enteren de esta oportunidad de estudio. Prepárate con los mejores recursos y estrategias para alcanzar tu máximo potencial. Nuestro método garantiza resultados efectivos.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" id="contact-btn">
+          <i class="fas fa-rocket"></i> Comenzar ahora
+        </button>
+        <a href="#servicios" class="btn btn-secondary">
+          <i class="fas fa-book"></i> Ver servicios
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section" id="servicios">
+    <div class="container">
+      <h2 class="section-title">Servicios</h2>
+      <p class="section-subtitle">Ofrecemos una variedad de recursos para tu preparación ICFES. Cada servicio está diseñado para maximizar tu aprendizaje y resultados.</p>
+      <div class="services">
+        <div class="card">
+          <h3><i class="card-icon fas fa-book"></i> ICFES Libros</h3>
+          <p>Libros de calendarios A y B completamente actualizados. Incluye guías de estudio, ejercicios prácticos y simulacros con respuestas explicadas paso a paso.</p>
+          <a href="#" class="card-link">Ver más <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card">
+          <h3><i class="card-icon fas fa-question-circle"></i> Preguntas tipo ICFES</h3>
+          <p>Estrategias para mejorar la comprensión lectora y resolver preguntas tipo ICFES con nuestras guías especializadas. Más de 1000 preguntas con explicaciones detalladas.</p>
+          <a href="#" class="card-link">Ver más <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card">
+          <h3><i class="card-icon fas fa-headset"></i> Soporte personalizado</h3>
+          <p>Asistencia y administración de dudas con tutores especializados. Sesiones individuales y grupales disponibles. Seguimiento personalizado de tu progreso.</p>
+          <a href="#" class="card-link">Ver más <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section class="section resources" id="recursos">
+    <div class="container">
+      <h2 class="section-title">Recursos Adicionales</h2>
+      <p class="section-subtitle">Complementa tu preparación con estos recursos gratuitos y herramientas especializadas.</p>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="resource-icon">
+            <i class="fas fa-file-download"></i>
+          </div>
+          <h4>Descargas Gratuitas</h4>
+          <p>Guías, resúmenes y material complementario para reforzar tus conocimientos en áreas específicas.</p>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h4>Simulacros Online</h4>
+          <p>Pruebas cronometradas que simulan el examen real, con estadísticas detalladas de tu desempeño.</p>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">
+            <i class="fas fa-video"></i>
+          </div>
+          <h4>Video Tutoriales</h4>
+          <p>Lecciones en video sobre los temas más importantes, explicados por expertos en cada área.</p>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <h4>Planificación</h4>
+          <p>Herramientas para crear tu propio plan de estudio personalizado según tus necesidades y tiempo disponible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="section" id="nosotros">
+    <div class="container">
+      <h2 class="section-title">Sobre Nosotros</h2>
+      <p class="section-subtitle">Conoce nuestra misión, visión y el equipo detrás de ICFES Prep</p>
+      <div class="about-content">
+        <p>Somos una empresa comprometida con la educación y el aprendizaje. Nuestro equipo está formado por profesionales con más de 10 años de experiencia en preparación para pruebas de estado. Creemos que cada estudiante merece las herramientas necesarias para alcanzar sus metas académicas.</p>
+        <br>
+        <p>Hemos ayudado a más de <strong>5,000 estudiantes</strong> a mejorar sus puntajes ICFES y acceder a mejores oportunidades educativas. Nuestra metodología se basa en el aprendizaje activo y la práctica constante, adaptándonos a las necesidades individuales de cada estudiante.</p>
+        <br>
+        <p>Nuestro enfoque combina:</p>
+        <ul style="margin-left: 20px; margin-top: 10px; color: var(--text-light);">
+          <li>Materiales actualizados según los últimos cambios del ICFES</li>
+          <li>Estrategias comprobadas para mejorar el desempeño</li>
+          <li>Seguimiento personalizado del progreso</li>
+          <li>Soporte continuo durante todo el proceso</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section testimonials" id="testimonios">
+    <div class="container">
+      <h2 class="section-title">Testimonios</h2>
+      <p class="section-subtitle">Lo que dicen nuestros estudiantes sobre su experiencia con ICFES Prep</p>
+      <div class="testimonial-cards">
+        <div class="testimonial">
+          <p>"Gracias a los materiales de preparación, logré aumentar mi puntaje en 150 puntos. Los libros son excelentes y las explicaciones muy claras. Definitivamente superó mis expectativas."</p>
+          <div class="testimonial-author">Jesus Tapiero</div>
+          <button class="like-btn">🤍</button>
+        </div>
+        <div class="testimonial">
+          <p>"El soporte personalizado fue clave para mí. Los tutores resolvieron todas mis dudas y me dieron estrategias que realmente funcionan. Me sentí acompañada en todo momento."</p>
+          <div class="testimonial-author">Miguel Bravo</div>
+          <button class="like-btn">🤍</button>
+        </div>
+        <div class="testimonial">
+          <p>"Las preguntas tipo ICFES me ayudaron a familiarizarme con el formato del examen. Sin duda, la mejor inversión para mi futuro académico. Lo recomiendo totalmente."</p>
+          <div class="testimonial-author">Angel Ortega</div>
+          <button class="like-btn">🤍</button>
+        </div>
+        <div class="testimonial">
+          <p>"Gracias al material tan completo y la aplicacion de aprendizaje basada en preguntas de selecion multiple, pude mejorar mi rendimiento en las pruevas icfes."</p>
+          <div class="testimonial-author">Hollman Herazo</div>
+          <button class="like-btn">🤍</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 class="section-title">Preguntas Frecuentes</h2>
+      <p class="section-subtitle">Resolvemos tus dudas más comunes sobre nuestros servicios y metodología</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">¿Cómo accedo a los libros de preparación?</div>
+          <div class="faq-answer">Puedes acceder a nuestros libros digitales inmediatamente después de realizar tu suscripción. También ofrecemos versión física con envío a todo el país. El acceso digital incluye actualizaciones gratuitas durante un año.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">¿Ofrecen garantía de devolución?</div>
+          <div class="faq-answer">Sí, ofrecemos garantía de 30 días. Si no estás satisfecho con nuestros materiales, puedes solicitar un reembolso completo sin preguntas. Tu satisfacción es nuestra prioridad.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">¿Los tutores están disponibles los fines de semana?</div>
+          <div class="faq-answer">Sí, nuestro equipo de tutores está disponible de lunes a domingo en horarios flexibles que se adaptan a tus necesidades. Puedes agendar sesiones en cualquier momento a través de nuestra plataforma.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">¿Tienen material para calendarios A y B?</div>
+          <div class="faq-answer">Sí, contamos con material específico para ambos calendarios, actualizado según los últimos cambios del ICFES. Además, ofrecemos asesoría para identificar qué calendario te corresponde según tu situación académica.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">¿Puedo acceder desde cualquier dispositivo?</div>
+          <div class="faq-answer">Sí, nuestra plataforma es completamente responsive y funciona en computadoras, tablets y smartphones. Además, puedes descargar contenido para estudiar sin conexión a internet.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3><i class="fas fa-graduation-cap"></i> ICFES Prep</h3>
+          <p>Tu aliado en la preparación para pruebas de estado. Educación de calidad para todos. Transformamos vidas a través del aprendizaje efectivo.</p>
+          <button class="copy-email" id="copy-email">
+            <i class="fas fa-copy"></i> Copiar email
+          </button>
+        </div>
+        <div class="footer-section">
+          <h3><i class="fas fa-link"></i> Enlaces rápidos</h3>
+          <ul class="footer-links">
+            <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Servicios</a></li>
+            <li><a href="#recursos"><i class="fas fa-chevron-right"></i> Recursos</a></li>
+            <li><a href="#nosotros"><i class="fas fa-chevron-right"></i> Nosotros</a></li>
+            <li><a href="#testimonios"><i class="fas fa-chevron-right"></i> Testimonios</a></li>
+            <li><a href="#faq"><i class="fas fa-chevron-right"></i> Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3><i class="fas fa-envelope"></i> Contacto</h3>
+          <p><i class="fas fa-envelope"></i> Email: contacto@icfesprep.com</p>
+          <p><i class="fas fa-phone"></i> Tel: +57 300 000 0000</p>
+          <p><i class="fas fa-map-marker-alt"></i> Dirección: Bogotá, Colombia</p>
+          <p><i class="fas fa-clock"></i> Horario: Lunes a Viernes 8am - 6pm</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+  <p>&copy; 2026 ICFES Prep. Todos los derechos reservados. | Versión: 2.0</p>
+</div>
+    </div>
+  </footer>
+
+  <!-- Botones flotantes -->
+  <div class="floating-buttons">
+    <button class="floating-btn" id="scroll-top" title="Ir al inicio">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+    <button class="floating-btn secondary" id="whatsapp-btn" title="Contactar por WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </button>
+    <button class="floating-btn" id="help-btn" title="Ayuda rápida">
+      <i class="fas fa-question"></i>
+    </button>
+  </div>
+
+  <!-- MODAL DE CONTACTO -->
+  <div class="modal" id="contact-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <h2><i class="fas fa-envelope"></i> Contáctanos</h2>
+      <p>Completa el formulario y nos pondremos en contacto contigo en menos de 24 horas.</p>
+      <form id="contact-form">
+        <div class="form-group">
+          <label for="name"><i class="fas fa-user"></i> Nombre completo</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email"><i class="fas fa-envelope"></i> Correo electrónico</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone"><i class="fas fa-phone"></i> Teléfono (opcional)</label>
+          <input type="tel" id="phone">
+        </div>
+        <div class="form-group">
+          <label for="service"><i class="fas fa-tag"></i> Servicio de interés</label>
+          <select id="service">
+            <option value="libros">ICFES Libros</option>
+            <option value="preguntas">Preguntas tipo ICFES</option>
+            <option value="soporte">Soporte personalizado</option>
+            <option value="recursos">Recursos adicionales</option>
+            <option value="otros">Otros</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message"><i class="fas fa-comment"></i> Mensaje</label>
+          <textarea id="message" rows="4" required placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-paper-plane"></i> Enviar mensaje
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    // Variables globales
+    const menu = document.getElementById("menu");
+    const toggle = document.getElementById("menu-toggle");
+    const progressBar = document.getElementById("progress-bar");
+    const visitCounter = document.getElementById("visit-counter");
+    const contactModal = document.getElementById("contact-modal");
+    const contactBtn = document.getElementById("contact-btn");
+    const modalClose = document.getElementById("modal-close");
+    const copyEmailBtn = document.getElementById("copy-email");
+    const likeButtons = document.querySelectorAll('.like-btn');
+    const faqItems = document.querySelectorAll('.faq-item');
+    const contactForm = document.getElementById("contact-form");
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeSwitch = document.getElementById("theme-switch");
+    const settingsToggle = document.getElementById("settings-toggle");
+    const settingsMenu = document.getElementById("settings-menu");
+    const scrollTopBtn = document.getElementById("scroll-top");
+    const notification = document.getElementById("notification");
+    const notificationText = document.getElementById("notification-text");
+    const notificationClose = document.getElementById("notification-close");
+    const searchInput = document.getElementById("search-input");
+    const searchBtn = document.getElementById("search-btn");
+    const resetVisitsBtn = document.getElementById("reset-visits");
+    const fontSizeSelect = document.getElementById("font-size");
+    const animationsSwitch = document.getElementById("animations-switch");
+    const notificationsSwitch = document.getElementById("notifications-switch");
+    const whatsappBtn = document.getElementById("whatsapp-btn");
+    const helpBtn = document.getElementById("help-btn");
+
+    // ===== FUNCIONES DE NOTIFICACIONES =====
+    function showNotification(message, type = "info") {
+      if (!notificationsSwitch.checked) return;
+      
+      notificationText.textContent = message;
+      notification.classList.add("show");
+      
+      // Color según tipo
+      if (type === "success") {
+        notification.style.borderLeftColor = "#198754";
+        notification.querySelector('.notification-icon').className = "notification-icon fas fa-check-circle";
+      } else if (type === "error") {
+        notification.style.borderLeftColor = "#dc3545";
+        notification.querySelector('.notification-icon').className = "notification-icon fas fa-exclamation-circle";
+      } else {
+        notification.style.borderLeftColor = "#0d6efd";
+        notification.querySelector('.notification-icon').className = "notification-icon fas fa-bell";
+      }
+      
+      // Auto cerrar después de 5 segundos
+      setTimeout(() => {
+        notification.classList.remove("show");
+      }, 5000);
+    }
+
+    // ===== TEMA CLARO/OSCURO =====
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark-theme');
+        themeSwitch.checked = true;
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        themeToggle.title = "Cambiar a tema claro";
+      } else {
+        document.body.classList.remove('dark-theme');
+        themeSwitch.checked = false;
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.title = "Cambiar a tema oscuro";
+      }
+    }
+
+    function toggleTheme() {
+      if (document.body.classList.contains('dark-theme')) {
+        document.body.classList.remove('dark-theme');
+        localStorage.setItem('theme', 'light');
+        themeSwitch.checked = false;
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.title = "Cambiar a tema oscuro";
+        showNotification("Tema claro activado", "success");
+      } else {
+        document.body.classList.add('dark-theme');
+        localStorage.setItem('theme', 'dark');
+        themeSwitch.checked = true;
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        themeToggle.title = "Cambiar a tema claro";
+        showNotification("Tema oscuro activado", "success");
+      }
+    }
+
+    // ===== CONFIGURACIONES =====
+    function initSettings() {
+      // Tamaño de fuente
+      const savedFontSize = localStorage.getItem('fontSize') || 'medium';
+      fontSizeSelect.value = savedFontSize;
+      document.body.style.fontSize = getFontSizeValue(savedFontSize);
+      
+      // Animaciones
+      const savedAnimations = localStorage.getItem('animations') !== 'false';
+      animationsSwitch.checked = savedAnimations;
+      
+      // Notificaciones
+      const savedNotifications = localStorage.getItem('notifications') !== 'false';
+      notificationsSwitch.checked = savedNotifications;
+    }
+
+    function getFontSizeValue(size) {
+      switch(size) {
+        case 'small': return '14px';
+        case 'large': return '18px';
+        default: return '16px';
+      }
+    }
+
+    // ===== CONTADOR DE VISITAS =====
+    function initVisitCounter() {
+      let visits = localStorage.getItem('visits') || 0;
+      visits = parseInt(visits) + 1;
+      localStorage.setItem('visits', visits);
+      visitCounter.textContent = visits;
+      
+      // Mostrar notificación especial en la primera visita
+      if (visits === 1) {
+        showNotification("¡Bienvenido a ICFES Prep! Esperamos que encuentres todo lo que necesitas para tu preparación.", "success");
+      }
+    }
+
+    // ===== BÚSQUEDA =====
+    function initSearch() {
+      searchBtn.addEventListener('click', () => {
+        const query = searchInput.value.trim();
+        if (query) {
+          showNotification(`Buscando: "${query}"`, "info");
+          // Aquí normalmente harías una búsqueda real
+          searchInput.value = '';
+        }
+      });
+      
+      searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          searchBtn.click();
+        }
+      });
+    }
+
+    // ===== MENÚ HAMBURGUESA =====
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      menu.classList.toggle("show");
+      toggle.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", menu.classList.contains("show"));
+    });
+
+    // Cerrar menú al hacer clic fuera o al tocar un enlace
+    document.addEventListener("click", (e) => {
+      if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+        menu.classList.remove("show");
+        toggle.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+      
+      // Cerrar menú de configuración si se hace clic fuera
+      if (!settingsMenu.contains(e.target) && !settingsToggle.contains(e.target)) {
+        settingsMenu.classList.remove("show");
+      }
+    });
+
+    // Cerrar menú al hacer clic en un enlace
+    menu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("show");
+        toggle.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // ===== BARRA DE PROGRESO =====
+    window.addEventListener("scroll", () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      progressBar.style.width = scrolled + "%";
+      
+      // Mostrar/ocultar botón de scroll to top
+      if (winScroll > 300) {
+        scrollTopBtn.style.display = "flex";
+      } else {
+        scrollTopBtn.style.display = "none";
+      }
+    });
+
+    // ===== SCROLL TO TOP =====
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // ===== MODAL DE CONTACTO =====
+    contactBtn.addEventListener("click", () => {
+      contactModal.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    });
+
+    modalClose.addEventListener("click", () => {
+      contactModal.style.display = "none";
+      document.body.style.overflow = "auto";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === contactModal) {
+        contactModal.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+    });
+
+    // ===== BOTÓN COPIAR EMAIL =====
+    copyEmailBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText("contacto@icfesprep.com");
+      const originalText = copyEmailBtn.innerHTML;
+      copyEmailBtn.innerHTML = '<i class="fas fa-check"></i> Email copiado';
+      copyEmailBtn.style.background = "#28a745";
+      
+      setTimeout(() => {
+        copyEmailBtn.innerHTML = originalText;
+        copyEmailBtn.style.background = "";
+      }, 2000);
+      
+      showNotification("Email copiado al portapapeles", "success");
+    });
+
+    // ===== BOTONES DE LIKE =====
+    likeButtons.forEach(btn => {
+      btn.addEventListener("click", function() {
+        this.classList.toggle("liked");
+        if (this.classList.contains("liked")) {
+          this.innerHTML = "❤️";
+          showNotification("¡Gracias por tu like!", "success");
+        } else {
+          this.innerHTML = "🤍";
+        }
+      });
+    });
+
+    // ===== FAQ ACORDEÓN =====
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      question.addEventListener('click', () => {
+        // Cerrar otros items
+        faqItems.forEach(otherItem => {
+          if (otherItem !== item && otherItem.classList.contains('active')) {
+            otherItem.classList.remove('active');
+          }
+        });
+        
+        // Toggle item actual
+        item.classList.toggle('active');
+      });
+    });
+
+    // ===== FORMULARIO DE CONTACTO =====
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      
+      // Simular envío
+      const formData = new FormData(contactForm);
+      const data = Object.fromEntries(formData);
+      
+      // Mostrar notificación
+      showNotification("¡Mensaje enviado! Te contactaremos en menos de 24 horas.", "success");
+      
+      // Cerrar modal y resetear formulario
+      contactModal.style.display = "none";
+      document.body.style.overflow = "auto";
+      contactForm.reset();
+    });
+
+    // ===== CONFIGURACIÓN DEL TEMA =====
+    themeToggle.addEventListener("click", toggleTheme);
+    themeSwitch.addEventListener("change", toggleTheme);
+
+    // ===== MENÚ DE CONFIGURACIÓN =====
+    settingsToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      settingsMenu.classList.toggle("show");
+    });
+
+    // ===== TAMAÑO DE FUENTE =====
+    fontSizeSelect.addEventListener("change", (e) => {
+      const size = e.target.value;
+      document.body.style.fontSize = getFontSizeValue(size);
+      localStorage.setItem('fontSize', size);
+      showNotification(`Tamaño de texto cambiado a ${size}`, "success");
+    });
+
+    // ===== ANIMACIONES =====
+    animationsSwitch.addEventListener("change", (e) => {
+      localStorage.setItem('animations', e.target.checked);
+      showNotification(e.target.checked ? "Animaciones activadas" : "Animaciones desactivadas", "info");
+    });
+
+    // ===== NOTIFICACIONES =====
+    notificationsSwitch.addEventListener("change", (e) => {
+      localStorage.setItem('notifications', e.target.checked);
+      showNotification(e.target.checked ? "Notificaciones activadas" : "Notificaciones desactivadas", "info");
+    });
+
+    // ===== CERRAR NOTIFICACIÓN =====
+    notificationClose.addEventListener("click", () => {
+      notification.classList.remove("show");
+    });
+
+    // ===== REINICIAR CONTADOR DE VISITAS =====
+    resetVisitsBtn.addEventListener("click", () => {
+      localStorage.setItem('visits', 0);
+      visitCounter.textContent = 0;
+      showNotification("Contador de visitas reiniciado", "info");
+    });
+
+    // ===== BOTÓN DE WHATSAPP =====
+    whatsappBtn.addEventListener("click", () => {
+      const phone = "573000000000";
+      const message = "Hola, me interesa información sobre ICFES Prep";
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+      showNotification("Redirigiendo a WhatsApp...", "info");
+    });
+
+    // ===== BOTÓN DE AYUDA =====
+    helpBtn.addEventListener("click", () => {
+      showNotification("¿Necesitas ayuda? Contacta a nuestro equipo de soporte: contacto@icfesprep.com", "info");
+    });
+
+    // ===== LAZY LOADING SIMULADO =====
+    document.addEventListener("DOMContentLoaded", () => {
+      // Simular carga de elementos
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, index) => {
+        if (animationsSwitch.checked) {
+          card.style.animationDelay = `${index * 0.1}s`;
+        } else {
+          card.style.animation = 'none';
+        }
+      });
+    });
+
+    // ===== SCROLL SUAVE =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // ===== INICIALIZACIÓN =====
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      initSettings();
+      initVisitCounter();
+      initSearch();
+      
+      // Mostrar notificación de bienvenida
+      setTimeout(() => {
+        showNotification("¡Explora nuestros servicios y recursos para tu preparación ICFES!", "info");
+      }, 1000);
+    });
+  </script>
+
+</body>
+</html>
